@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steal a Brainrot</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #ffe600, #ffcc00);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .app {
+      width: 380px;
+      background: #ffd400;
+      border-radius: 24px;
+      padding: 16px;
+    }
+    .header {
+      background: #ff5a5a;
+      color: #fff;
+      text-align: center;
+      padding: 14px;
+      border-radius: 18px;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #ff5fd8, #7b5cff);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .card {
+      background: #5b7cff;
+      border-radius: 18px;
+      padding: 10px;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+    }
+    .tag {
+      background: orange;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .card img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin: 6px 0;
+    }
+    .select-btn {
+      margin-top: 8px;
+      background: #ff5a5a;
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      padding: 8px;
+      width: 100%;
+      cursor: pointer;
+    }
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-box {
+      background: #2aa8ff;
+      padding: 20px;
+      border-radius: 20px;
+      width: 320px;
+      text-align: center;
+      color: #fff;
+    }
+    .modal-box h2 { margin-top: 0; }
+    .share-btn {
+      background: #ff5a5a;
+      border: none;
+      border-radius: 14px;
+      color: #fff;
+      padding: 14px;
+      width: 100%;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="header">Steal a Brainrot</div>
+
+    <button class="login-btn" onclick="openLogin()">Login</button>
+
+    <div class="grid">
+      <div class="card">
+        <div class="tag">OG</div>
+        <img src="https://via.placeholder.com/100" />
+        <div>Skibidi Toilet</div>
+        <button class="select-btn" onclick="openVerify()">SELECT</button>
+      </div>
+      <div class="card">
+        <div class="tag">OG</div>
+        <img src="https://via.placeholder.com/100" />
+        <div>Strawberry Elephant</div>
+        <button class="select-btn" onclick="openVerify()">SELECT</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-box">
+      <h2>LOGIN</h2>
+      <input id="username" placeholder="Username" style="width:100%;padding:10px;border-radius:10px;border:none;margin-bottom:8px;" />
+      <input id="password" type="password" placeholder="Password" style="width:100%;padding:10px;border-radius:10px;border:none;margin-bottom:12px;" />
+      <button class="share-btn" onclick="login()">LOGIN</button>
+      <p style="font-size:12px;margin-top:8px;">Demo account: admin / 1234</p>
+    </div>
+  </div>
+
+  <div class="modal" id="verifyModal">
+    <div class="modal-box">
+      <h2>VERIFICATION</h2>
+      <p>Sync Complete!</p>
+      <p>Share to continue</p>
+      <button class="share-btn" onclick="closeVerify()">SHARE</button>
+    </div>
+  </div>
+
+  <script>
+    function openLogin() {
+      document.getElementById('loginModal').style.display = 'flex';
+    }
+
+    function login() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user === 'admin' && pass === '1234') {
+        localStorage.setItem('loggedIn', 'true');
+        alert('Login successful');
+        document.getElementById('loginModal').style.display = 'none';
+      } else {
+        alert('Invalid username or password');
+      }
+    }
+    function openVerify() {
+      if (localStorage.getItem('loggedIn') !== 'true') {
+        alert('Please login first');
+        return;
+      }
+      document.getElementById('verifyModal').style.display = 'flex';
+    }
+    function closeVerify() {
+      document.getElementById('verifyModal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
